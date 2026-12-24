@@ -1,0 +1,838 @@
+{
+ "app": "khoroch_koto",
+ "version": 1,
+ "categories": [
+  {
+   "id": 1,
+   "name": "Food",
+   "is_income": 0,
+   "starter_name": "Food"
+  },
+  {
+   "id": 2,
+   "name": "Transport",
+   "is_income": 0,
+   "starter_name": "Transport"
+  },
+  {
+   "id": 3,
+   "name": "Mobile/Internet",
+   "is_income": 0,
+   "starter_name": "Mobile/Internet"
+  },
+  {
+   "id": 4,
+   "name": "Bills",
+   "is_income": 0,
+   "starter_name": "Bills"
+  },
+  {
+   "id": 5,
+   "name": "Shopping",
+   "is_income": 0,
+   "starter_name": "Shopping"
+  },
+  {
+   "id": 6,
+   "name": "Health",
+   "is_income": 0,
+   "starter_name": "Health"
+  },
+  {
+   "id": 7,
+   "name": "Education",
+   "is_income": 0,
+   "starter_name": "Education"
+  },
+  {
+   "id": 8,
+   "name": "Other",
+   "is_income": 0,
+   "starter_name": "Other"
+  },
+  {
+   "id": 9,
+   "name": "Salary",
+   "is_income": 1,
+   "starter_name": "Salary"
+  },
+  {
+   "id": 10,
+   "name": "Freelance",
+   "is_income": 1,
+   "starter_name": "Freelance"
+  },
+  {
+   "id": 11,
+   "name": "Family",
+   "is_income": 1,
+   "starter_name": "Family"
+  },
+  {
+   "id": 12,
+   "name": "Gift",
+   "is_income": 1,
+   "starter_name": "Gift"
+  },
+  {
+   "id": 13,
+   "name": "Other",
+   "is_income": 1,
+   "starter_name": "Other"
+  }
+ ],
+ "entries": [
+  {
+   "id": 1,
+   "name": "salary",
+   "amount": 15000.0,
+   "date": "2026-11-01",
+   "category_id": 9
+  },
+  {
+   "id": 2,
+   "name": "internet bill",
+   "amount": 500.0,
+   "date": "2026-11-01",
+   "category_id": 3
+  },
+  {
+   "id": 3,
+   "name": "lunch",
+   "amount": 120.0,
+   "date": "2026-11-01",
+   "category_id": 1
+  },
+  {
+   "id": 4,
+   "name": "rickshaw",
+   "amount": 80.0,
+   "date": "2026-11-01",
+   "category_id": 2
+  },
+  {
+   "id": 5,
+   "name": "rickshaw",
+   "amount": 70.0,
+   "date": "2026-11-03",
+   "category_id": 2
+  },
+  {
+   "id": 6,
+   "name": "photocopy",
+   "amount": 50.0,
+   "date": "2026-11-03",
+   "category_id": 7
+  },
+  {
+   "id": 7,
+   "name": "bazar",
+   "amount": 1450.0,
+   "date": "2026-11-06",
+   "category_id": 1
+  },
+  {
+   "id": 8,
+   "name": "bus",
+   "amount": 40.0,
+   "date": "2026-11-06",
+   "category_id": 2
+  },
+  {
+   "id": 9,
+   "name": "নাস্তা",
+   "amount": 70.0,
+   "date": "2026-11-07",
+   "category_id": 1
+  },
+  {
+   "id": 10,
+   "name": "cha",
+   "amount": 10.0,
+   "date": "2026-11-09",
+   "category_id": 1
+  },
+  {
+   "id": 11,
+   "name": "lunch",
+   "amount": 120.0,
+   "date": "2026-11-09",
+   "category_id": 1
+  },
+  {
+   "id": 12,
+   "name": "rickshaw",
+   "amount": 80.0,
+   "date": "2026-11-10",
+   "category_id": 2
+  },
+  {
+   "id": 13,
+   "name": "নাস্তা",
+   "amount": 50.0,
+   "date": "2026-11-10",
+   "category_id": 1
+  },
+  {
+   "id": 14,
+   "name": "নাস্তা",
+   "amount": 40.0,
+   "date": "2026-11-11",
+   "category_id": 1
+  },
+  {
+   "id": 15,
+   "name": "medicine",
+   "amount": 320.0,
+   "date": "2026-11-12",
+   "category_id": 6
+  },
+  {
+   "id": 16,
+   "name": "photocopy",
+   "amount": 40.0,
+   "date": "2026-11-12",
+   "category_id": 7
+  },
+  {
+   "id": 17,
+   "name": "নাস্তা",
+   "amount": 70.0,
+   "date": "2026-11-12",
+   "category_id": 1
+  },
+  {
+   "id": 18,
+   "name": "lunch",
+   "amount": 180.0,
+   "date": "2026-11-12",
+   "category_id": 1
+  },
+  {
+   "id": 19,
+   "name": "bus",
+   "amount": 20.0,
+   "date": "2026-11-13",
+   "category_id": 2
+  },
+  {
+   "id": 20,
+   "name": "photocopy",
+   "amount": 60.0,
+   "date": "2026-11-13",
+   "category_id": 7
+  },
+  {
+   "id": 21,
+   "name": "cha",
+   "amount": 30.0,
+   "date": "2026-11-14",
+   "category_id": 1
+  },
+  {
+   "id": 22,
+   "name": "lunch",
+   "amount": 120.0,
+   "date": "2026-11-14",
+   "category_id": 1
+  },
+  {
+   "id": 23,
+   "name": "photocopy",
+   "amount": 20.0,
+   "date": "2026-11-14",
+   "category_id": 7
+  },
+  {
+   "id": 24,
+   "name": "cha",
+   "amount": 20.0,
+   "date": "2026-11-15",
+   "category_id": 1
+  },
+  {
+   "id": 25,
+   "name": "bus",
+   "amount": 30.0,
+   "date": "2026-11-15",
+   "category_id": 2
+  },
+  {
+   "id": 26,
+   "name": "shirt",
+   "amount": 850.0,
+   "date": "2026-11-17",
+   "category_id": 5
+  },
+  {
+   "id": 27,
+   "name": "cha",
+   "amount": 30.0,
+   "date": "2026-11-17",
+   "category_id": 1
+  },
+  {
+   "id": 28,
+   "name": "photocopy",
+   "amount": 50.0,
+   "date": "2026-11-17",
+   "category_id": 7
+  },
+  {
+   "id": 29,
+   "name": "rickshaw",
+   "amount": 70.0,
+   "date": "2026-11-18",
+   "category_id": 2
+  },
+  {
+   "id": 30,
+   "name": "photocopy",
+   "amount": 20.0,
+   "date": "2026-11-18",
+   "category_id": 7
+  },
+  {
+   "id": 31,
+   "name": "cha",
+   "amount": 10.0,
+   "date": "2026-11-18",
+   "category_id": 1
+  },
+  {
+   "id": 32,
+   "name": "photocopy",
+   "amount": 50.0,
+   "date": "2026-11-19",
+   "category_id": 7
+  },
+  {
+   "id": 33,
+   "name": "নাস্তা",
+   "amount": 60.0,
+   "date": "2026-11-19",
+   "category_id": 1
+  },
+  {
+   "id": 34,
+   "name": "rickshaw",
+   "amount": 60.0,
+   "date": "2026-11-20",
+   "category_id": 2
+  },
+  {
+   "id": 35,
+   "name": "lunch",
+   "amount": 130.0,
+   "date": "2026-11-20",
+   "category_id": 1
+  },
+  {
+   "id": 36,
+   "name": "rickshaw",
+   "amount": 50.0,
+   "date": "2026-11-21",
+   "category_id": 2
+  },
+  {
+   "id": 37,
+   "name": "bus",
+   "amount": 40.0,
+   "date": "2026-11-21",
+   "category_id": 2
+  },
+  {
+   "id": 38,
+   "name": "cha",
+   "amount": 10.0,
+   "date": "2026-11-21",
+   "category_id": 1
+  },
+  {
+   "id": 39,
+   "name": "rickshaw",
+   "amount": 70.0,
+   "date": "2026-11-22",
+   "category_id": 2
+  },
+  {
+   "id": 40,
+   "name": "bus",
+   "amount": 40.0,
+   "date": "2026-11-22",
+   "category_id": 2
+  },
+  {
+   "id": 41,
+   "name": "lunch",
+   "amount": 150.0,
+   "date": "2026-11-22",
+   "category_id": 1
+  },
+  {
+   "id": 42,
+   "name": "bazar",
+   "amount": 1280.0,
+   "date": "2026-11-23",
+   "category_id": 1
+  },
+  {
+   "id": 43,
+   "name": "নাস্তা",
+   "amount": 60.0,
+   "date": "2026-11-23",
+   "category_id": 1
+  },
+  {
+   "id": 44,
+   "name": "cha",
+   "amount": 30.0,
+   "date": "2026-11-23",
+   "category_id": 1
+  },
+  {
+   "id": 45,
+   "name": "lunch",
+   "amount": 170.0,
+   "date": "2026-11-23",
+   "category_id": 1
+  },
+  {
+   "id": 46,
+   "name": "rickshaw",
+   "amount": 50.0,
+   "date": "2026-11-24",
+   "category_id": 2
+  },
+  {
+   "id": 47,
+   "name": "bus",
+   "amount": 20.0,
+   "date": "2026-11-24",
+   "category_id": 2
+  },
+  {
+   "id": 48,
+   "name": "lunch",
+   "amount": 130.0,
+   "date": "2026-11-25",
+   "category_id": 1
+  },
+  {
+   "id": 49,
+   "name": "bus",
+   "amount": 30.0,
+   "date": "2026-11-26",
+   "category_id": 2
+  },
+  {
+   "id": 50,
+   "name": "book",
+   "amount": 450.0,
+   "date": "2026-11-27",
+   "category_id": 7
+  },
+  {
+   "id": 51,
+   "name": "bus",
+   "amount": 40.0,
+   "date": "2026-11-27",
+   "category_id": 2
+  },
+  {
+   "id": 52,
+   "name": "নাস্তা",
+   "amount": 40.0,
+   "date": "2026-11-27",
+   "category_id": 1
+  },
+  {
+   "id": 53,
+   "name": "lunch",
+   "amount": 120.0,
+   "date": "2026-11-28",
+   "category_id": 1
+  },
+  {
+   "id": 54,
+   "name": "photocopy",
+   "amount": 50.0,
+   "date": "2026-11-28",
+   "category_id": 7
+  },
+  {
+   "id": 55,
+   "name": "নাস্তা",
+   "amount": 70.0,
+   "date": "2026-11-28",
+   "category_id": 1
+  },
+  {
+   "id": 56,
+   "name": "salary",
+   "amount": 15000.0,
+   "date": "2026-12-01",
+   "category_id": 9
+  },
+  {
+   "id": 57,
+   "name": "internet bill",
+   "amount": 500.0,
+   "date": "2026-12-01",
+   "category_id": 3
+  },
+  {
+   "id": 58,
+   "name": "rickshaw",
+   "amount": 80.0,
+   "date": "2026-12-01",
+   "category_id": 2
+  },
+  {
+   "id": 59,
+   "name": "cha",
+   "amount": 10.0,
+   "date": "2026-12-01",
+   "category_id": 1
+  },
+  {
+   "id": 60,
+   "name": "cha",
+   "amount": 30.0,
+   "date": "2026-12-03",
+   "category_id": 1
+  },
+  {
+   "id": 61,
+   "name": "bazar",
+   "amount": 1350.0,
+   "date": "2026-12-05",
+   "category_id": 1
+  },
+  {
+   "id": 62,
+   "name": "bus",
+   "amount": 40.0,
+   "date": "2026-12-05",
+   "category_id": 2
+  },
+  {
+   "id": 63,
+   "name": "cha",
+   "amount": 20.0,
+   "date": "2026-12-05",
+   "category_id": 1
+  },
+  {
+   "id": 64,
+   "name": "নাস্তা",
+   "amount": 70.0,
+   "date": "2026-12-05",
+   "category_id": 1
+  },
+  {
+   "id": 65,
+   "name": "lunch",
+   "amount": 120.0,
+   "date": "2026-12-07",
+   "category_id": 1
+  },
+  {
+   "id": 66,
+   "name": "photocopy",
+   "amount": 30.0,
+   "date": "2026-12-07",
+   "category_id": 7
+  },
+  {
+   "id": 67,
+   "name": "cha",
+   "amount": 10.0,
+   "date": "2026-12-07",
+   "category_id": 1
+  },
+  {
+   "id": 68,
+   "name": "lunch",
+   "amount": 110.0,
+   "date": "2026-12-08",
+   "category_id": 1
+  },
+  {
+   "id": 69,
+   "name": "bus",
+   "amount": 20.0,
+   "date": "2026-12-08",
+   "category_id": 2
+  },
+  {
+   "id": 70,
+   "name": "freelance",
+   "amount": 4000.0,
+   "date": "2026-12-09",
+   "category_id": 10
+  },
+  {
+   "id": 71,
+   "name": "bus",
+   "amount": 20.0,
+   "date": "2026-12-09",
+   "category_id": 2
+  },
+  {
+   "id": 72,
+   "name": "নাস্তা",
+   "amount": 60.0,
+   "date": "2026-12-09",
+   "category_id": 1
+  },
+  {
+   "id": 73,
+   "name": "photocopy",
+   "amount": 40.0,
+   "date": "2026-12-10",
+   "category_id": 7
+  },
+  {
+   "id": 74,
+   "name": "current bill",
+   "amount": 780.0,
+   "date": "2026-12-11",
+   "category_id": 4
+  },
+  {
+   "id": 75,
+   "name": "cha",
+   "amount": 30.0,
+   "date": "2026-12-11",
+   "category_id": 1
+  },
+  {
+   "id": 76,
+   "name": "bus",
+   "amount": 40.0,
+   "date": "2026-12-11",
+   "category_id": 2
+  },
+  {
+   "id": 77,
+   "name": "photocopy",
+   "amount": 60.0,
+   "date": "2026-12-12",
+   "category_id": 7
+  },
+  {
+   "id": 78,
+   "name": "bus",
+   "amount": 20.0,
+   "date": "2026-12-12",
+   "category_id": 2
+  },
+  {
+   "id": 79,
+   "name": "photocopy",
+   "amount": 60.0,
+   "date": "2026-12-13",
+   "category_id": 7
+  },
+  {
+   "id": 80,
+   "name": "bus",
+   "amount": 30.0,
+   "date": "2026-12-13",
+   "category_id": 2
+  },
+  {
+   "id": 81,
+   "name": "নাস্তা",
+   "amount": 60.0,
+   "date": "2026-12-13",
+   "category_id": 1
+  },
+  {
+   "id": 82,
+   "name": "cha",
+   "amount": 20.0,
+   "date": "2026-12-14",
+   "category_id": 1
+  },
+  {
+   "id": 83,
+   "name": "lunch",
+   "amount": 160.0,
+   "date": "2026-12-15",
+   "category_id": 1
+  },
+  {
+   "id": 84,
+   "name": "cha",
+   "amount": 10.0,
+   "date": "2026-12-15",
+   "category_id": 1
+  },
+  {
+   "id": 85,
+   "name": "gift for ammu",
+   "amount": 900.0,
+   "date": "2026-12-16",
+   "category_id": 5
+  },
+  {
+   "id": 86,
+   "name": "lunch",
+   "amount": 160.0,
+   "date": "2026-12-16",
+   "category_id": 1
+  },
+  {
+   "id": 87,
+   "name": "bus",
+   "amount": 20.0,
+   "date": "2026-12-16",
+   "category_id": 2
+  },
+  {
+   "id": 88,
+   "name": "lunch",
+   "amount": 160.0,
+   "date": "2026-12-17",
+   "category_id": 1
+  },
+  {
+   "id": 89,
+   "name": "photocopy",
+   "amount": 20.0,
+   "date": "2026-12-18",
+   "category_id": 7
+  },
+  {
+   "id": 90,
+   "name": "lunch",
+   "amount": 170.0,
+   "date": "2026-12-19",
+   "category_id": 1
+  },
+  {
+   "id": 91,
+   "name": "bus",
+   "amount": 40.0,
+   "date": "2026-12-19",
+   "category_id": 2
+  },
+  {
+   "id": 92,
+   "name": "রিচার্জ",
+   "amount": 199.0,
+   "date": "2026-12-20",
+   "category_id": 3
+  },
+  {
+   "id": 93,
+   "name": "lunch",
+   "amount": 130.0,
+   "date": "2026-12-20",
+   "category_id": 1
+  },
+  {
+   "id": 94,
+   "name": "photocopy",
+   "amount": 30.0,
+   "date": "2026-12-20",
+   "category_id": 7
+  },
+  {
+   "id": 95,
+   "name": "rickshaw",
+   "amount": 50.0,
+   "date": "2026-12-20",
+   "category_id": 2
+  },
+  {
+   "id": 96,
+   "name": "medicine",
+   "amount": 180.0,
+   "date": "2026-12-22",
+   "category_id": 6
+  },
+  {
+   "id": 97,
+   "name": "photocopy",
+   "amount": 40.0,
+   "date": "2026-12-22",
+   "category_id": 7
+  },
+  {
+   "id": 98,
+   "name": "bus",
+   "amount": 20.0,
+   "date": "2026-12-22",
+   "category_id": 2
+  },
+  {
+   "id": 99,
+   "name": "lunch",
+   "amount": 130.0,
+   "date": "2026-12-22",
+   "category_id": 1
+  },
+  {
+   "id": 100,
+   "name": "নাস্তা",
+   "amount": 50.0,
+   "date": "2026-12-24",
+   "category_id": 1
+  },
+  {
+   "id": 101,
+   "name": "cha",
+   "amount": 10.0,
+   "date": "2026-12-25",
+   "category_id": 1
+  },
+  {
+   "id": 102,
+   "name": "rickshaw",
+   "amount": 60.0,
+   "date": "2026-12-25",
+   "category_id": 2
+  },
+  {
+   "id": 103,
+   "name": "রিচার্জ",
+   "amount": 50.0,
+   "date": "2026-12-25",
+   "category_id": 3
+  },
+  {
+   "id": 104,
+   "name": "lunch with rafi",
+   "amount": 170.0,
+   "date": "2026-12-25",
+   "category_id": 1
+  }
+ ],
+ "learned_words": [
+  {
+   "word": "netflix",
+   "category_id": 4
+  }
+ ],
+ "settings": [
+  {
+   "name": "starting_money",
+   "value": "3000.0"
+  },
+  {
+   "name": "budget",
+   "value": "12000.0"
+  },
+  {
+   "name": "last_backup",
+   "value": "2026-12-24"
+  },
+  {
+   "name": "reminder_asked",
+   "value": "yes"
+  }
+ ]
+}

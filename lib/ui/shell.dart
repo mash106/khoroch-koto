@@ -19,18 +19,27 @@ class Shell extends StatefulWidget {
 class _ShellState extends State<Shell> {
   int _page = 0;
   late final AppLifecycleListener _lifecycle;
+  late final AppState _app = context.read<AppState>();
 
   @override
   void initState() {
     super.initState();
     // Coming back the next morning should show the new day.
     _lifecycle = AppLifecycleListener(
-      onResume: () => context.read<AppState>().refresh(),
+      onResume: _app.refresh,
     );
+    _app.writeRequest.addListener(_openToday);
+  }
+
+  /// The reminder was tapped: close anything open and show Today.
+  void _openToday() {
+    Navigator.of(context).popUntil((route) => route.isFirst);
+    setState(() => _page = 0);
   }
 
   @override
   void dispose() {
+    _app.writeRequest.removeListener(_openToday);
     _lifecycle.dispose();
     super.dispose();
   }

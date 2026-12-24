@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../app_state.dart';
@@ -409,4 +410,17 @@ Future<void> askBudget(BuildContext context) async {
   if (value == null) return;
   final amount = readTaka(value);
   await app.setBudget(amount == 0 ? null : amount);
+}
+
+/// Saves a backup, used on the Today and Settings pages.
+Future<void> backupNow(BuildContext context) async {
+  final app = context.read<AppState>();
+  final messenger = ScaffoldMessenger.of(context);
+  void say(String text) =>
+      messenger.showSnackBar(SnackBar(content: Text(text)));
+  try {
+    if (await app.saveBackup()) say('Backup saved.');
+  } on PlatformException {
+    say('The backup was not saved. Try another folder.');
+  }
 }

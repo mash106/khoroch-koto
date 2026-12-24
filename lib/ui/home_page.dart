@@ -35,10 +35,25 @@ class HomePage extends StatelessWidget {
                     'Set my money',
                     () => askMoneyNow(context),
                   ),
+                if (app.backupDays != null)
+                  _Prompt(
+                    app.lastBackup == null
+                        ? 'You have no backup yet. If you lose your phone, '
+                            'your entries are gone.'
+                        : 'Your last backup was ${app.backupDays} days ago.',
+                    'Save a backup',
+                    () => backupNow(context),
+                  ),
                 Heading('Today', trailing: '${taka(spentToday)} spent'),
-                if (app.today.isEmpty)
-                  const EmptyNote('Nothing yet. Type something like '
-                      '"cha 10, bus 30" below.'),
+                if (app.today.isEmpty && app.noSpendingToday)
+                  const EmptyNote('You marked today as a no spending day. '
+                      'There will be no reminder tonight.')
+                else if (app.today.isEmpty)
+                  _Prompt(
+                    'Nothing yet. Type something like "cha 10, bus 30" below.',
+                    'No spending today',
+                    app.markNoSpending,
+                  ),
                 for (final entry in app.today) EntryRow(entry),
               ],
             ),

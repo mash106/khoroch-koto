@@ -22,9 +22,26 @@ class _QuickAddState extends State<QuickAdd> {
   /// Categories the user picked for words in the preview.
   final Map<String, MoneyCategory> _chosen = {};
   bool _saving = false;
+  final _focus = FocusNode();
+  late final AppState _app = context.read<AppState>();
+
+  @override
+  void initState() {
+    super.initState();
+    _app.writeRequest.addListener(_startWriting);
+  }
+
+  void _startWriting() {
+    // Wait until Today is showing, then open the keyboard.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _focus.requestFocus();
+    });
+  }
 
   @override
   void dispose() {
+    _app.writeRequest.removeListener(_startWriting);
+    _focus.dispose();
     _text.dispose();
     super.dispose();
   }
@@ -74,6 +91,7 @@ class _QuickAddState extends State<QuickAdd> {
               Expanded(
                 child: TextField(
                   controller: _text,
+                  focusNode: _focus,
                   minLines: 1,
                   maxLines: 3,
                   textInputAction: TextInputAction.done,

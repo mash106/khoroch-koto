@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../app_state.dart';
+import '../data/backup_file.dart';
 import '../data/models.dart';
 import 'format.dart';
 import 'theme.dart';
@@ -35,6 +38,33 @@ class SettingsPage extends StatelessWidget {
             title: 'Money you have now',
             value: taka(app.balance),
             onTap: () => askMoneyNow(context),
+          ),
+          const Heading('Daily reminder'),
+          _Line(
+            title: 'Remind me if I forget',
+            control: Switch(
+              value: app.reminderOn && app.reminderAllowed,
+              onChanged: (on) => _setReminder(context, on),
+            ),
+          ),
+          if (app.reminderOn && app.reminderAllowed)
+            _Line(
+              title: 'Time',
+              value: _time(app).format(context),
+              onTap: () => _pickTime(context),
+            ),
+          const Heading('Backup'),
+          _Line(
+            title: 'Save a backup',
+            value: app.lastBackup == null
+                ? 'Never saved'
+                : 'Last: ${DateFormat('d MMM').format(app.lastBackup!)}',
+            onTap: () => backupNow(context),
+          ),
+          _Line(
+            title: 'Restore a backup',
+            value: 'Choose file',
+            onTap: () => _restore(context),
           ),
           _group(context, 'Spending categories', app.expenseCategories, false),
           _group(context, 'Income categories', app.incomeCategories, true),
@@ -72,6 +102,67 @@ class SettingsPage extends StatelessWidget {
   static void _say(BuildContext context, String message) =>
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(message)));
+
+  static TimeOfDay _time(AppState app) => TimeOfDay(
+        hour: app.reminderMinutes ~/ 60,
+        minute: app.reminderMinutes % 60,
+      );
+
+  Future<void> _setReminder(BuildContext context, bool on) async {
+    final allowed = await context.read<AppState>().setReminder(on);
+    if (!allowed && context.mounted) {
+      _say(context, 'Your phone is blocking it. Allow notifications for '
+          'Khoroch Koto in the phone settings.');
+    }
+  }
+
+  Future<void> _pickTime(BuildContext context) async {
+    final app = context.read<AppState>();
+    final picked =
+        await showTimePicker(context: context, initialTime: _time(app));
+    if (picked != null) {
+      await app.setReminderMinutes(picked.hour * 60 + picked.minute);
+    }
+  }
+
+  Future<void> _restore(BuildContext context) async {
+    final app = context.read<AppState>();
+    try {
+      final text = await openTextFile();
+      if (text == null || !context.mounted) return;
+      final sure = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text(
+            'Restore this backup?',
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
+          content: const Text('Everything in the app now will be replaced by '
+              'what is in the file. This cannot be undone.'),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Restore'),
+            ),
+          ],
+        ),
+      );
+      if (sure != true) return;
+      await app.restoreBackup(text);
+      if (context.mounted) _say(context, 'Backup restored.');
+    } on FormatException {
+      if (context.mounted) {
+        _say(context, 'That is not a working Khoroch Koto backup. '
+            'Nothing was changed.');
+      }
+    } on PlatformException {
+      if (context.mounted) _say(context, 'That file could not be opened.');
+    }
+  }
 
   Future<void> _add(BuildContext context, bool isIncome) async {
     final app = context.read<AppState>();
@@ -139,8 +230,15 @@ class _Line extends StatelessWidget {
   final String? value;
   final int? leaf;
   final VoidCallback? onTap;
+  final Widget? control;
 
-  const _Line({required this.title, this.value, this.leaf, this.onTap});
+  const _Line({
+    required this.title,
+    this.value,
+    this.leaf,
+    this.onTap,
+    this.control,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -159,6 +257,7 @@ class _Line extends StatelessWidget {
             if (leaf != null) ...[LeafMark(leaf), const SizedBox(width: 14)],
             Expanded(child: Text(title, style: text.bodyLarge)),
             if (value != null) Text(value!, style: text.titleMedium),
+            ?control,
             if (value == null && onTap != null)
               Text('Change', style: text.bodySmall),
           ],

@@ -143,4 +143,38 @@ void main() {
     await db.saveSetting('budget', '12000');
     expect(await db.setting('budget'), '12000');
   });
+
+  test('a backup brings everything back', () async {
+    await db.saveSetting('starting_money', '1000');
+    await db.renameCategory(await category('Transport'), 'Travel');
+    await db.learnWord('netflix', await category('Bills'));
+    await add('রিচার্জ ৫০, bus 30.50, salary 15000');
+    final file = await db.exportBackup();
+
+    // Change things after the backup, then restore.
+    await add('lunch 999');
+    await db.deleteCategory(await category('Bills'));
+    await db.importBackup(file);
+
+    final entries = await db.entriesBetween(today, today);
+    expect(entries.map((e) => e.name), ['salary', 'bus', 'রিচার্জ']);
+    expect(entries[1].category.name, 'Travel');
+    expect(await db.balance(), 15919.5);
+    expect((await db.learnedWords())['netflix']?.name, 'Bills');
+  });
+
+  test('a damaged backup changes nothing', () async {
+    await add('lunch 150');
+    final good = await db.exportBackup();
+    for (final bad in [
+      'hello',
+      '[]',
+      '{"app":"something else","version":1}',
+      good.replaceAll('2026-12-25', 'someday'),
+      good.replaceAll('"category_id":1', '"category_id":999'),
+    ]) {
+      await expectLater(db.importBackup(bad), throwsFormatException);
+    }
+    expect((await db.entriesBetween(today, today)).single.amount, 150);
+  });
 }

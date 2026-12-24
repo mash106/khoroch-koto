@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
 
@@ -101,7 +103,7 @@ class AppDatabase {
     return _db.insert('entries', {
       'name': parsed.name,
       'amount': parsed.amount,
-      'date': _dateText(parsed.date),
+      'date': dateText(parsed.date),
       'category_id': categoryId,
     });
   }
@@ -111,7 +113,7 @@ class AppDatabase {
         {
           'name': entry.name,
           'amount': entry.amount,
-          'date': _dateText(entry.date),
+          'date': dateText(entry.date),
           'category_id': entry.category.id,
         },
         where: 'id = ?',
@@ -123,7 +125,7 @@ class AppDatabase {
 
   /// Entries from one day to another, both included, newest first.
   Future<List<MoneyEntry>> entriesBetween(DateTime from, DateTime to) =>
-      _entries('e.date BETWEEN ? AND ?', [_dateText(from), _dateText(to)]);
+      _entries('e.date BETWEEN ? AND ?', [dateText(from), dateText(to)]);
 
   /// Finds entries by name or category, such as "rickshaw" or "food".
   Future<List<MoneyEntry>> search(String text) {
@@ -158,6 +160,13 @@ class AppDatabase {
     ];
   }
 
+  /// The oldest day with an entry, or null if there are none.
+  Future<DateTime?> firstDay() async {
+    final rows = await _db.rawQuery('SELECT MIN(date) AS day FROM entries');
+    final day = rows.first['day'] as String?;
+    return day == null ? null : DateTime.parse(day);
+  }
+
   // ---------- Totals ----------
 
   Future<Totals> totalsBetween(DateTime from, DateTime to) async {
@@ -167,7 +176,7 @@ class AppDatabase {
       WHERE e.date BETWEEN ? AND ?
       GROUP BY c.id
       ORDER BY total DESC
-    ''', [_dateText(from), _dateText(to)]);
+    ''', [dateText(from), dateText(to)]);
 
     var income = 0.0;
     var spent = 0.0;
@@ -308,8 +317,75 @@ class AppDatabase {
         conflictAlgorithm: ConflictAlgorithm.replace,
       );
 
+  // ---------- Backup ----------
+
+  /// Every table and its columns. Categories come first when restoring,
+  /// because entries and learned words point to them.
+  static const _tables = {
+    'categories': ['id', 'name', 'is_income', 'starter_name'],
+    'entries': ['id', 'name', 'amount', 'date', 'category_id'],
+    'learned_words': ['word', 'category_id'],
+    'settings': ['name', 'value'],
+  };
+
+  /// Everything in the app as text, ready to save in a file.
+  Future<String> exportBackup() async => jsonEncode({
+        'app': 'khoroch_koto',
+        'version': 1,
+        for (final table in _tables.entries)
+          table.key: await _db.query(table.key, columns: table.value),
+      });
+
+  /// Replaces everything in the app with a backup.
+  /// If anything in the file is wrong, nothing changes.
+  Future<void> importBackup(String text) async {
+    try {
+      final data = jsonDecode(text) as Map<String, dynamic>;
+      if (data['app'] != 'khoroch_koto' || data['version'] != 1) {
+        throw const FormatException('Not a Khoroch Koto backup');
+      }
+      await _db.transaction((txn) async {
+        for (final table in _tables.keys.toList().reversed) {
+          await txn.delete(table);
+        }
+        final batch = txn.batch();
+        for (final table in _tables.entries) {
+          for (final row in data[table.key] as List) {
+            _checkRow(table.key, row as Map<String, dynamic>);
+            batch.insert(table.key, {
+              for (final column in table.value) column: row[column],
+            });
+          }
+        }
+        await batch.commit(noResult: true);
+
+        final others = await txn.query(
+          'categories',
+          where: 'starter_name = ?',
+          whereArgs: [_other],
+        );
+        if (others.length != 2) throw const FormatException('Missing Other');
+      });
+    } catch (e) {
+      throw FormatException('This backup could not be read: $e');
+    }
+  }
+
+  /// Stops a damaged file from putting unreadable values in the app.
+  static void _checkRow(String table, Map<String, dynamic> row) {
+    if (table == 'entries') {
+      final date = row['date'] as String;
+      if (row['amount'] is! num || dateText(DateTime.parse(date)) != date) {
+        throw const FormatException('Bad entry');
+      }
+    }
+    if (table == 'settings' && row['name'] == 'starting_money') {
+      double.parse(row['value'] as String);
+    }
+  }
+
   /// 2026-12-25 style text, which also sorts in the right order.
-  static String _dateText(DateTime d) =>
+  static String dateText(DateTime d) =>
       '${d.year.toString().padLeft(4, '0')}-'
       '${d.month.toString().padLeft(2, '0')}-'
       '${d.day.toString().padLeft(2, '0')}';

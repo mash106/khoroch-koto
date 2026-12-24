@@ -12,7 +12,7 @@ void main() {
   List<String> read(String text, {Map<String, EntryCategory> learned = const {}}) {
     return QuickAddParser(learned: learned).parse(text, now: now).map((e) {
       final sign = e.isIncome ? '+' : '';
-      return '${e.name}|$sign${e.amountPaisa / 100}|${e.category ?? '?'}';
+      return '${e.name}|$sign${e.amount}|${e.category ?? '?'}';
     }).toList();
   }
 

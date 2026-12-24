@@ -7,8 +7,8 @@ enum EntryProblem { noAmount, noName }
 class ParsedEntry {
   final String name;
 
-  /// Money in paisa (60 taka = 6000). Whole numbers avoid rounding mistakes.
-  final int amountPaisa;
+  /// Money in taka, such as 60 or 60.5.
+  final double amount;
   final bool isIncome;
 
   /// Null means "I don't know this word", so the app should ask.
@@ -18,7 +18,7 @@ class ParsedEntry {
 
   const ParsedEntry({
     required this.name,
-    required this.amountPaisa,
+    required this.amount,
     required this.isIncome,
     required this.category,
     required this.date,
@@ -176,15 +176,15 @@ class QuickAddParser {
 
     final name = nameWords.join(' ');
     final category = _findCategory(nameWords, isIncome);
-    final paisa = _toPaisa(group.amount);
+    final amount = _toTaka(group.amount);
 
     return ParsedEntry(
       name: name,
-      amountPaisa: paisa,
+      amount: amount,
       isIncome: isIncome || (category?.isIncome ?? false),
       category: category,
       date: date,
-      problem: paisa == 0
+      problem: amount == 0
           ? EntryProblem.noAmount
           : name.isEmpty
               ? EntryProblem.noName
@@ -192,9 +192,9 @@ class QuickAddParser {
     );
   }
 
-  static int _toPaisa(String? amount) {
+  static double _toTaka(String? amount) {
     if (amount == null) return 0;
-    return (double.parse(_number.firstMatch(amount)![2]!) * 100).round();
+    return double.parse(_number.firstMatch(amount)![2]!);
   }
 
   EntryCategory? _findCategory(List<String> words, bool isIncome) {

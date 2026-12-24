@@ -10,9 +10,13 @@ rickshaw 60, lunch 150, রিচার্জ ৫০
 
 That line becomes three entries: Transport ৳60, Food ৳150 and Mobile/Internet ৳50. It understands Bangla, English and Banglish, works offline, and needs no account.
 
-| Today | Adding | Report | Dark mode |
+| Today | Adding | Report | Light mode |
 |---|---|---|---|
-| ![Today page](docs/screenshots/today.png) | ![Preview while typing](docs/screenshots/adding.png) | ![Monthly report](docs/screenshots/report.png) | ![Today page in dark mode](docs/screenshots/dark.png) |
+| ![Today page](docs/screenshots/today.png) | ![Preview while typing](docs/screenshots/adding.png) | ![Monthly report](docs/screenshots/report.png) | ![Today page in light mode](docs/screenshots/light.png) |
+
+## Download
+
+Get the APK from the [latest release](https://github.com/mash106/khoroch-koto/releases/latest) and open it on your Android phone. Your phone may ask you to allow installs from your browser or file app.
 
 ## Features
 

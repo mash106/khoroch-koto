@@ -16,7 +16,7 @@ class AppDatabase {
     DatabaseFactory? factory,
     String? path,
   }) async {
-    final dbPath = path ?? p.join(await getDatabasesPath(), 'khoroch.db');
+    final dbPath = path ?? p.join(await getDatabasesPath(), 'khoroch_koto.db');
     final db = await (factory ?? databaseFactory).openDatabase(
       dbPath,
       options: OpenDatabaseOptions(

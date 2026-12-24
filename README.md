@@ -1,4 +1,4 @@
-# khoroch
+# Khoroch Koto
 
 A new Flutter project.
 

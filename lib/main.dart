@@ -11,17 +11,17 @@ Future<void> main() async {
   final state = AppState(await AppDatabase.open());
   await state.refresh();
   runApp(
-    ChangeNotifierProvider.value(value: state, child: const KhorochApp()),
+    ChangeNotifierProvider.value(value: state, child: const KhorochKotoApp()),
   );
 }
 
-class KhorochApp extends StatelessWidget {
-  const KhorochApp({super.key});
+class KhorochKotoApp extends StatelessWidget {
+  const KhorochKotoApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Khoroch',
+      title: 'Khoroch Koto',
       debugShowCheckedModeBanner: false,
       theme: buildTheme(Palette.day, Brightness.light),
       darkTheme: buildTheme(Palette.night, Brightness.dark),

@@ -31,7 +31,7 @@ class HomePage extends StatelessWidget {
                 _MonthLine(app),
                 if (!app.hasStartingMoney)
                   _Prompt(
-                    'Balance starts from zero. Tell Khoroch what you have now.',
+                    'Balance starts from zero. Tell Khoroch Koto what you have now.',
                     'Set my money',
                     () => askMoneyNow(context),
                   ),

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:khoroch/ui/format.dart';
+import 'package:khoroch_koto/ui/format.dart';
 
 void main() {
   test('writes taka the Bangladeshi way', () {

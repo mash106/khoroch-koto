@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:khoroch/parser/quick_add_parser.dart';
-import 'package:khoroch/parser/word_list.dart';
+import 'package:khoroch_koto/parser/quick_add_parser.dart';
+import 'package:khoroch_koto/parser/word_list.dart';
 
 void main() {
   final now = DateTime(2026, 12, 25, 14, 30);

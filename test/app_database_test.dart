@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:khoroch/data/app_database.dart';
-import 'package:khoroch/data/models.dart';
-import 'package:khoroch/parser/quick_add_parser.dart';
+import 'package:khoroch_koto/data/app_database.dart';
+import 'package:khoroch_koto/data/models.dart';
+import 'package:khoroch_koto/parser/quick_add_parser.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 void main() {

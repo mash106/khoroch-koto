@@ -386,7 +386,7 @@ Future<void> askMoneyNow(BuildContext context) async {
     context,
     title: 'Money you have now',
     help: 'Count cash, bKash and bank together. '
-        'Khoroch adds and subtracts from here.',
+        'Khoroch Koto adds and subtracts from here.',
     action: 'Save',
     isMoney: true,
   );

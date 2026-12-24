@@ -4,10 +4,14 @@ class MoneyCategory {
   final String name;
   final bool isIncome;
 
+  /// The name it had on day one, or null if the user made it.
+  final String? starterName;
+
   const MoneyCategory({
     required this.id,
     required this.name,
     required this.isIncome,
+    this.starterName,
   });
 }
 

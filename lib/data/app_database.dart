@@ -211,6 +211,7 @@ class AppDatabase {
           id: row['id'] as int,
           name: row['name'] as String,
           isIncome: isIncome,
+          starterName: row['starter_name'] as String?,
         ),
     ];
   }
